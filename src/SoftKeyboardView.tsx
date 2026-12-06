@@ -1,65 +1,62 @@
 import {
-  View,
-  Text,
-  Platform,
+  Pressable,
   StyleSheet,
+  Text,
+  useColorScheme,
   useWindowDimensions,
+  View,
   type ColorValue,
   type ViewProps,
-  type TextStyle,
 } from 'react-native';
+import {
+  resolveSoftKeyboardFontStyle,
+  resolveSoftKeyboardPalette,
+} from './theme';
 
 export type SoftKeyboardViewProps = ViewProps & {
+  visible?: boolean;
   color?: ColorValue;
   isDark?: boolean;
   useSystemFont?: boolean;
   customFontFamily?: string;
   label?: string;
+  onKeyPress?: (key: string) => void;
+  onBackspace?: () => void;
 };
 
-const LIGHT_THEME = {
-  background: '#F2F4F7',
-  keyBg: '#FFFFFF',
-  text: '#111827',
-  border: '#D1D5DB',
-};
-
-const DARK_THEME = {
-  background: '#111827',
-  keyBg: '#1F2937',
-  text: '#F9FAFB',
-  border: '#374151',
-};
+const KEYS = ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'];
 
 export function SoftKeyboardView({
+  visible = true,
   color,
-  isDark = false,
+  isDark,
   useSystemFont = true,
   customFontFamily = 'monospace',
   label = 'Soft Keyboard',
+  onKeyPress,
+  onBackspace,
   style,
   children,
   ...rest
 }: SoftKeyboardViewProps) {
   const { width, height } = useWindowDimensions();
-  const palette = isDark ? DARK_THEME : LIGHT_THEME;
+  const systemIsDark = useColorScheme() === 'dark';
 
-  // Responsive dimensions derived from current window width & height
+  if (!visible) {
+    return null;
+  }
+
   const keyboardWidth = Math.min(width * 0.94, 640);
   const keyboardMinHeight = Math.max(height * 0.22, 160);
   const fontSize = Math.max(14, Math.min(Math.round(width * 0.04), 22));
 
-  const fontStyle: TextStyle = {
-    fontFamily: useSystemFont
-      ? Platform.select({
-          ios: 'System',
-          android: 'sans-serif',
-          default: 'System',
-        })
-      : customFontFamily,
-    color: palette.text,
+  const palette = resolveSoftKeyboardPalette(isDark, systemIsDark, color);
+  const fontStyle = resolveSoftKeyboardFontStyle({
+    useSystemFont,
+    customFontFamily,
+    textColor: palette.text,
     fontSize,
-  };
+  });
 
   return (
     <View
@@ -69,7 +66,7 @@ export function SoftKeyboardView({
         {
           width: keyboardWidth,
           minHeight: keyboardMinHeight,
-          backgroundColor: color ?? palette.background,
+          backgroundColor: palette.background,
           borderColor: palette.border,
           padding: Math.max(10, Math.round(width * 0.03)),
         },
@@ -83,12 +80,46 @@ export function SoftKeyboardView({
             backgroundColor: palette.keyBg,
             borderColor: palette.border,
             paddingHorizontal: Math.max(12, Math.round(width * 0.04)),
-            paddingVertical: Math.max(8, Math.round(height * 0.015)),
+            paddingVertical: Math.max(6, Math.round(height * 0.01)),
           },
         ]}
       >
         <Text style={fontStyle}>{label}</Text>
       </View>
+
+      <View style={styles.row}>
+        {KEYS.map((key) => (
+          <Pressable
+            key={key}
+            onPress={() => onKeyPress?.(key)}
+            style={({ pressed }) => [
+              styles.key,
+              {
+                backgroundColor: palette.keyBg,
+                borderColor: palette.border,
+                opacity: pressed ? 0.65 : 1,
+              },
+            ]}
+          >
+            <Text style={fontStyle}>{key}</Text>
+          </Pressable>
+        ))}
+        <Pressable
+          onPress={onBackspace}
+          style={({ pressed }) => [
+            styles.key,
+            styles.backspaceKey,
+            {
+              backgroundColor: palette.keyBg,
+              borderColor: palette.border,
+              opacity: pressed ? 0.65 : 1,
+            },
+          ]}
+        >
+          <Text style={fontStyle}>⌫</Text>
+        </Pressable>
+      </View>
+
       {children}
     </View>
   );
@@ -100,11 +131,31 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
+    alignSelf: 'center',
+    gap: 12,
   },
   keyPreview: {
     borderWidth: 1,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 6,
+  },
+  key: {
+    minWidth: 32,
+    height: 42,
+    borderWidth: 1,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 8,
+  },
+  backspaceKey: {
+    minWidth: 44,
   },
 });

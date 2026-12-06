@@ -6,13 +6,14 @@ module.exports = {
     ios: {
       automaticPodsInstallation: true,
     },
+    android: {
+      packageName: 'softkeyboard.example',
+    },
   },
   dependencies: {
     [pkg.name]: {
       root: path.join(__dirname, '..'),
       platforms: {
-        // Codegen script incorrectly fails without this
-        // So we explicitly specify the platforms with empty object
         ios: {},
         android: {},
       },

@@ -187,5 +187,8 @@
       "vite"
     ],
     "version": "0.64.0"
+  },
+  "dependencies": {
+    "react-native-safe-area-context": "^5.11.1"
   }
 }
