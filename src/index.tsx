@@ -1,1 +1,4 @@
-export { SoftKeyboardView } from './SoftKeyboardView';
+export {
+  SoftKeyboardView,
+  type SoftKeyboardViewProps,
+} from './SoftKeyboardView';
