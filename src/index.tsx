@@ -1,11 +1,6 @@
 export {
-  SoftKeyboardView,
-  type SoftKeyboardViewProps,
-} from './SoftKeyboardView';
-export {
-  DARK_THEME,
-  LIGHT_THEME,
-  resolveSoftKeyboardFontStyle,
-  resolveSoftKeyboardPalette,
-  type SoftKeyboardTheme,
-} from './theme';
+  KeyboardAwareContainer,
+  type AndroidAvoidanceMode,
+  type KeyboardAwareContainerProps,
+  type KeyboardAwareContainerRef,
+} from './KeyboardAwareContainer';

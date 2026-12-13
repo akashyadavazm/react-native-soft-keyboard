@@ -1,7 +1,7 @@
 {
   "name": "react-native-soft-keyboard",
   "version": "0.1.0",
-  "description": "Custom soft keyboard component and native module for Android and iOS",
+  "description": "Keyboard-aware layout container for React Native screens and modals",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
@@ -15,17 +15,7 @@
   "files": [
     "src",
     "lib",
-    "android",
-    "ios",
-    "cpp",
-    "*.podspec",
     "react-native.config.js",
-    "!ios/build",
-    "!android/build",
-    "!android/gradle",
-    "!android/gradlew",
-    "!android/gradlew.bat",
-    "!android/local.properties",
     "!**/__tests__",
     "!**/__fixtures__",
     "!**/__mocks__",
@@ -33,7 +23,7 @@
   ],
   "scripts": {
     "example": "yarn workspace react-native-soft-keyboard-example",
-    "clean": "del-cli android/build example/android/build example/android/app/build example/ios/build lib",
+    "clean": "del-cli lib",
     "prepare": "bob build",
     "typecheck": "tsc",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
@@ -42,6 +32,8 @@
   },
   "keywords": [
     "react-native",
+    "keyboard",
+    "keyboard-avoiding",
     "ios",
     "android"
   ],
@@ -81,13 +73,15 @@
     "react": "19.3.0",
     "react-native": "0.88.0",
     "react-native-builder-bob": "^0.44.1",
+    "react-native-safe-area-context": "^5.11.1",
     "release-it": "^21.1.1",
     "turbo": "^2.11.10",
     "typescript": "^6.0.3"
   },
   "peerDependencies": {
     "react": "*",
-    "react-native": "*"
+    "react-native": "*",
+    "react-native-safe-area-context": ">=4.0.0"
   },
   "workspaces": [
     "example"
@@ -110,21 +104,6 @@
         }
       ]
     ]
-  },
-  "codegenConfig": {
-    "name": "SoftKeyboardViewSpec",
-    "type": "all",
-    "jsSrcsDir": "src",
-    "android": {
-      "javaPackageName": "com.softkeyboard"
-    },
-    "ios": {
-      "components": {
-        "SoftKeyboardView": {
-          "className": "SoftKeyboardView"
-        }
-      }
-    }
   },
   "prettier": {
     "quoteProps": "consistent",
@@ -187,8 +166,5 @@
       "vite"
     ],
     "version": "0.64.0"
-  },
-  "dependencies": {
-    "react-native-safe-area-context": "^5.11.1"
   }
 }
